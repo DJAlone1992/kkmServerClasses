@@ -3,58 +3,57 @@
 namespace Djalone\KkmServerClasses\Cheque\Enums;
 
 /**
- * Единицы измерения
+ * Единицы измерения.
  */
 enum MeasureOfQuantity: int
 {
-
-    //шт.или ед.
+    // шт.или ед.
     case UNITS = 0;
-        //г
+    // г
     case GRAMS = 10;
-        //кг
+    // кг
     case KILOGRAMS = 11;
-        //т
+    // т
     case TON = 12;
-        //см
+    // см
     case CM = 20;
-        //дм
+    // дм
     case DM = 21;
-        //м
+    // м
     case M = 22;
-        //кв.см
+    // кв.см
     case CM_SQUARED = 30;
-        //кв.дм
+    // кв.дм
     case DM_SQUARED = 31;
-        //кв.м
+    // кв.м
     case M_SQUARED = 32;
-        //мл
+    // мл
     case MILLILITER = 40;
-        //л
+    // л
     case LITER = 41;
-        //куб.м
+    // куб.м
     case M_CUBED = 42;
-        //кВт ч
+    // кВт ч
     case KILOWATT_HOURS = 50;
-        //Гкал
+    // Гкал
     case GIGA_CALORIES = 51;
-        //сутки
+    // сутки
     case DAY = 70;
-        //час
+    // час
     case HOUR = 71;
-        //мин
+    // мин
     case MINUTE = 72;
-        //с
+    // с
     case SECOND = 73;
-        //Кбайт
+    // Кбайт
     case KILOBYTE = 80;
-        //Мбайт
+    // Мбайт
     case MEGABYTE = 81;
-        //Гбайт
+    // Гбайт
     case GIGABYTE = 82;
-        //Тбайт
+    // Тбайт
     case TERABYTE = 83;
-        //Прочее
+    // Прочее
     case OTHER = 255;
 
     public function getName(): string
@@ -84,16 +83,17 @@ enum MeasureOfQuantity: int
             self::GIGABYTE => 'Гигабайт',
             self::TERABYTE => 'Терабайт',
             self::OTHER => 'Прочее',
-            default => 'Не известно'
+            default => 'Не известно',
         };
     }
-    public static function getArray(): array
-	{
 
-		$result = [];
-		foreach (self::cases() as $value) {
-			$result[$value->value] = $value->getName();
-		}
-		return $result;
-	}
+    public static function getArray(): array
+    {
+        $result = [];
+        foreach (self::cases() as $value) {
+            $result[$value->value] = $value->getName();
+        }
+
+        return $result;
+    }
 }

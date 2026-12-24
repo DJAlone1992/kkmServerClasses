@@ -11,7 +11,7 @@ class GetDataCheck extends Command
         string $cashierName = '',
         string $cashierVatin = '',
         string $kktNumber = '',
-        string $idCommand = ''
+        string $idCommand = '',
     ) {
         parent::__construct(
             $cashierName,
@@ -25,12 +25,14 @@ class GetDataCheck extends Command
     public function setFiscalNumber(int $fiscalNumber): static
     {
         $this->fiscalNumber = $fiscalNumber;
+
         return $this;
     }
 
     public function setNumberOfCopies(int $numberOfCopies): static
     {
         $this->numberOfCopies = $numberOfCopies;
+
         return $this;
     }
 
@@ -44,7 +46,6 @@ class GetDataCheck extends Command
         return $this->numberOfCopies;
     }
 
-
     /**
      * @return array<string, int>
      */
@@ -52,7 +53,7 @@ class GetDataCheck extends Command
     {
         return [
             'FiscalNumber' => $this->fiscalNumber,
-            'NumberCopies' => $this->numberOfCopies
+            'NumberCopies' => $this->numberOfCopies,
         ];
     }
 }

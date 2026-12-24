@@ -53,24 +53,10 @@ PHP библиотека классов для работы с кассовым�
 
 ## 📦 Требования
 
-- PHP >= 8.1
-- Composer
+- PHP: 8.3+
+- Extensions: bcmath, gd
 - OpenSSL PHP extension
 
-### Зависимости
-
-```
-php: ^8.1
-twig/twig: ^3.23
-twbs/bootstrap: 5.3.8
-symfony/http-foundation: ^8.0
-symfony/serializer: ^8.0
-symfony/property-access: ^8.0
-phpdocumentor/reflection-docblock: ^6.0
-symfony/serializer-pack: ^1.3
-ramsey/uuid: ^4.9
-monolog/monolog: ^3.10
-```
 
 ## 🚀 Установка
 

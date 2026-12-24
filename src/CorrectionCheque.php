@@ -2,32 +2,25 @@
 
 namespace Djalone\KkmServerClasses;
 
-use DateTime;
 use Djalone\KkmServerClasses\Cheque\Enums\ChequeType;
 use Djalone\KkmServerClasses\Cheque\Enums\CorrectionType;
-use InvalidArgumentException;
-use Override;
 
 class CorrectionCheque extends Cheque
 {
     /**
-     * Тип корректировки Тег 1173
-     * @var CorrectionType
+     * Тип корректировки Тег 1173.
      */
     private CorrectionType $correctionType = CorrectionType::INDIVIDUALLY;
     /**
-     * Дата документа основания для коррекции, Тег ОФД 1178
-     * @var DateTime
+     * Дата документа основания для коррекции, Тег ОФД 1178.
      */
-    private DateTime $correctionBaseDate;
+    private \DateTime $correctionBaseDate;
     /**
-     * Номер документа основания для коррекции, Тег ОФД 1179
-     * @var string
+     * Номер документа основания для коррекции, Тег ОФД 1179.
      */
     private string $correctionBaseNumber;
     /**
-     * Наименование документа основания для коррекции, Тег ОФД 1177
-     * @var string
+     * Наименование документа основания для коррекции, Тег ОФД 1177.
      */
     private string $correctionBaseName;
 
@@ -36,9 +29,11 @@ class CorrectionCheque extends Cheque
         parent::__construct($cashierName, $cashierVatin, $kktNumber, $idCommand);
         $this->setIsFiscal(true);
     }
+
     public function setCorrectionType(CorrectionType $correctionType): static
     {
         $this->correctionType = $correctionType;
+
         return $this;
     }
 
@@ -47,55 +42,67 @@ class CorrectionCheque extends Cheque
         return $this->correctionType;
     }
 
-    public function setCorrectionBaseDate(DateTime $correctionBaseDate): static
+    public function setCorrectionBaseDate(\DateTime $correctionBaseDate): static
     {
         $this->correctionBaseDate = $correctionBaseDate;
+
         return $this;
     }
-    public function getCorrectionBaseDate(): DateTime
+
+    public function getCorrectionBaseDate(): \DateTime
     {
         return $this->correctionBaseDate;
     }
+
     public function setCorrectionBaseNumber(string $correctionBaseNumber): static
     {
         $this->correctionBaseNumber = $correctionBaseNumber;
+
         return $this;
     }
+
     public function getCorrectionBaseNumber(): string
     {
         return $this->correctionBaseNumber;
     }
+
     public function setCorrectionBaseName(string $correctionBaseName): static
     {
         $this->correctionBaseName = $correctionBaseName;
+
         return $this;
     }
+
     public function getCorrectionBaseName(): string
     {
         return $this->correctionBaseName;
     }
-    #[Override]
+
+    #[\Override]
     protected function isValidType(): bool
     {
         return $this->getChequeType()->getForCorrection();
     }
+
     /**
      * Установить тип чека.
      *
-     * @param ChequeType $chequeType
-     * @throws InvalidArgumentException
-     * @return static Текущий объект для цепочки.
+     * @return static текущий объект для цепочки
+     *
+     * @throws \InvalidArgumentException
      */
-    #[Override]
+    #[\Override]
     public function setChequeType(ChequeType $chequeType): static
     {
         if (!$chequeType->getForCorrection()) {
-            throw new InvalidArgumentException("Чек коррекции не может иметь тип чека продажи/возврата");
+            throw new \InvalidArgumentException('Чек коррекции не может иметь тип чека продажи/возврата');
         }
         $this->chequeType = $chequeType;
+
         return $this;
     }
-    #[Override]
+
+    #[\Override]
     public function toArray(): array
     {
         $array = parent::toArray();
@@ -103,19 +110,18 @@ class CorrectionCheque extends Cheque
         $array['CorrectionBaseDate'] = $this->correctionBaseDate->format('Y-m-dTH:i:s');
         $array['CorrectionBaseNumber'] = $this->correctionBaseNumber;
         $array['CorrectionBaseName'] = $this->correctionBaseName;
+
         return $array;
     }
 
     /**
-     * Создание экземпляра чека коррекции
-     *
-     * @return static
+     * Создание экземпляра чека коррекции.
      */
     public static function getNewCorrectionCheque(
         string $cashierName = '',
         string $cashierVatin = '',
         string $kktNumber = '',
-        string $idCommand = ''
+        string $idCommand = '',
     ): static {
         return new static($cashierName, $cashierVatin, $kktNumber, $idCommand);
     }

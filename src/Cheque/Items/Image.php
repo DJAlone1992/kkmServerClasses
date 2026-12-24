@@ -2,14 +2,10 @@
 
 namespace Djalone\KkmServerClasses\Cheque\Items;
 
-use GdImage;
-use RuntimeException;
-
 /**
  * Класс элемента изображения.
  *
  * @todo Реализовать логику. Класс не готов к работе
- *
  */
 class Image extends Item
 {
@@ -18,7 +14,7 @@ class Image extends Item
     /**
      * Конструктор элемента изображения.
      *
-     * @param string $imagePath Путь к файлу изображения.
+     * @param string $imagePath путь к файлу изображения
      */
     public function __construct(string $imagePath = '')
     {
@@ -26,16 +22,17 @@ class Image extends Item
             $this->convertImage($imagePath);
         }
     }
+
     private function convertImage(string $imagePath)
     {
         $ext = strtolower(pathinfo($imagePath, PATHINFO_EXTENSION));
         $gd = match ($ext) {
-            "jpg", "jpeg" => imagecreatefromjpeg($imagePath),
-            "png" => imagecreatefrompng($imagePath),
-            "gif" => imagecreatefromgif($imagePath),
+            'jpg', 'jpeg' => imagecreatefromjpeg($imagePath),
+            'png' => imagecreatefrompng($imagePath),
+            'gif' => imagecreatefromgif($imagePath),
             'webp' => imagecreatefromwebp($imagePath),
             'bmp' => imagecreatefrombmp($imagePath),
-            default => throw new RuntimeException("Invalid file format"),
+            default => throw new \RuntimeException('Invalid file format'),
         };
 
         $this->imagetograyscale($gd);
@@ -55,13 +52,13 @@ class Image extends Item
         $this->setImage(base64_encode(file_get_contents($tempName)));
     }
 
-    private function imagetograyscale(GdImage $im)
+    private function imagetograyscale(\GdImage $im)
     {
         if (imageistruecolor($im)) {
             imagetruecolortopalette($im, false, 256);
         }
 
-        for ($c = 0; $c < imagecolorstotal($im); $c++) {
+        for ($c = 0; $c < imagecolorstotal($im); ++$c) {
             $col = imagecolorsforindex($im, $c);
             $gray = round(0.299 * $col['red'] + 0.587 * $col['green'] + 0.114 * $col['blue']);
             imagecolorset($im, $c, $gray, $gray, $gray);
@@ -70,18 +67,16 @@ class Image extends Item
 
     /**
      * Установить base64-представление изображения.
-     * @param string $imageBase64
-     * @return static
      */
     public function setImage(string $imageBase64): static
     {
         $this->image = $imageBase64;
+
         return $this;
     }
+
     /**
      * Получить base64-представление изображения.
-     *
-     * @return string
      */
     public function getImage(): string
     {
@@ -97,8 +92,8 @@ class Image extends Item
     {
         return [
             'PrintImage' => [
-                'Image' => $this->image
-            ]
+                'Image' => $this->image,
+            ],
         ];
     }
 }

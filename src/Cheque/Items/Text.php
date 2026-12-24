@@ -1,6 +1,7 @@
 <?php
 
 namespace Djalone\KkmServerClasses\Cheque\Items;
+
 /**
  * Класс элемента текста.
  */
@@ -12,33 +13,30 @@ class Text extends Item
     private int $fontSize = 0;
     /**
      * Интенсивность текста (0–15).
-    */
+     */
     private int $intensity = 0;
 
     /**
      * Конструктор элемента текста.
      *
-     * @param string $text Содержимое текста (по умолчанию пустая строка).
+     * @param string $text содержимое текста (по умолчанию пустая строка)
      */
-    public function __construct(private string $text='')
+    public function __construct(private string $text = '')
     {
     }
+
     /**
      * Установить текст.
-     *
-     * @param string $text
-     * @return static
      */
     public function setText(string $text): static
     {
         $this->text = $text;
+
         return $this;
     }
+
     /**
      * Установить размер шрифта (0–4).
-     *
-     * @param int $fontSize
-     * @return static
      */
     public function setFont(int $fontSize): static
     {
@@ -50,18 +48,15 @@ class Text extends Item
         }
 
         $this->fontSize = $fontSize;
+
         return $this;
     }
 
     /**
      * Установить интенсивность (0–15).
-     *
-     * @param int $intensity
-     * @return static
      */
     public function setIntensity(int $intensity): static
     {
-
         if ($intensity < 0) {
             $intensity = 0;
         }
@@ -70,11 +65,12 @@ class Text extends Item
         }
 
         $this->intensity = $intensity;
+
         return $this;
     }
 
     /**
-     * @return int Размер шрифта.
+     * @return int размер шрифта
      */
     public function getFontSize(): int
     {
@@ -82,7 +78,7 @@ class Text extends Item
     }
 
     /**
-     * @return int Интенсивность текста.
+     * @return int интенсивность текста
      */
     public function getIntensity(): int
     {
@@ -90,7 +86,7 @@ class Text extends Item
     }
 
     /**
-     * @return string Содержимое текста.
+     * @return string содержимое текста
      */
     public function getText(): string
     {
@@ -108,8 +104,8 @@ class Text extends Item
             'PrintText' => [
                 'Text' => $this->text,
                 'Font' => $this->fontSize,
-                'Intensity' => $this->intensity
-            ]
+                'Intensity' => $this->intensity,
+            ],
         ];
     }
 }

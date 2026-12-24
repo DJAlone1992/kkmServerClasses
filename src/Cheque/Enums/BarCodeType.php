@@ -3,7 +3,7 @@
 namespace Djalone\KkmServerClasses\Cheque\Enums;
 
 /**
- * Тип штрих-кода
+ * Тип штрих-кода.
  */
 enum BarCodeType: string
 {
@@ -21,15 +21,17 @@ enum BarCodeType: string
             self::CODE39 => 'CODE39',
             self::PDF417 => 'PDF417',
             self::EAN13 => 'EAN13',
-            default => 'Не известно'
+            default => 'Не известно',
         };
     }
+
     public static function getArray(): array
     {
         $result = [];
         foreach (self::cases() as $value) {
             $result[$value->value] = $value->getName();
         }
+
         return $result;
     }
 }
