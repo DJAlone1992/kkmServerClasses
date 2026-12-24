@@ -1,6 +1,6 @@
 # KKM Server Classes 🇷🇺
 
-[![Tests](https://github.com/DJAlone1992/kkmServerClasses/actions/workflows/test.yml/badge.svg)](https://github.com/DJAlone1992/kkmServerClasses/actions/workflows/test.yml)
+[![Tests](https://github.com/DJAlone1992/kkmServerClasses/actions/workflows/test.yml/badge.svg)](https://github.com/DJAlone1992/kkmServerClasses/actions/workflows/test.yml)[![Dependency review](https://github.com/DJAlone1992/kkmServerClasses/actions/workflows/dependency-review.yml/badge.svg)](https://github.com/DJAlone1992/kkmServerClasses/actions/workflows/dependency-review.yml)
 
 [![PHP Version](https://img.shields.io/badge/php-%3E%3D8.1-blue.svg)](https://www.php.net/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
