@@ -1,0 +1,50 @@
+version: 2
+
+updates:
+  # Зависимости Composer: обычные пакеты
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    groups:
+      # Группируем минорные и патч-обновления в один PR
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # PHP-констрейнт в composer.json трогать не нужно —
+      # это версия языка, а не пакет
+      - dependency-name: "php"
+    labels:
+      - "dependencies"
+
+  # Инструменты разработки (require-dev) — можно реже
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    allow:
+      - dependency-type: "development"
+    open-pull-requests-limit: 5
+    groups:
+      dev-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    labels:
+      - "dependencies"
+      - "dev"
+
+  # GitHub Actions: обновлять actions/checkout@v4, setup-php@v2 и т. д.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+      - "ci"
