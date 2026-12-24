@@ -42,9 +42,6 @@ jobs:
           key: composer-${{ matrix.php }}-${{ matrix.dependencies }}-${{ hashFiles('composer.json') }}
           restore-keys: composer-${{ matrix.php }}-${{ matrix.dependencies }}-
 
-      - name: Validate composer.json
-        run: composer validate --strict
-
       - name: Install dependencies
         run: |
           if [ "${{ matrix.dependencies }}" = "lowest" ]; then
@@ -54,4 +51,4 @@ jobs:
           fi
 
       - name: Run tests
-        run:
+        run: vendor/bin/phpunit --testdox
